@@ -1,0 +1,75 @@
+class Node:
+    def __init__(self, key):
+        self.key = key
+        self.left = None
+        self.right = None
+
+class BST:
+    def __init__(self):
+        self.root = None
+
+    def insert(self, root, key):
+        if root is None:
+            return Node(key)
+        if key < root.key:
+            root.left = self.insert(root.left, key)
+        elif key > root.key:
+            root.right = self.insert(root.right, key)
+        return root
+
+    def inorder(self, root):
+        if root:
+            self.inorder(root.left)
+            print(root.key, end=" ")
+            self.inorder(root.right)
+
+    def preorder(self, root):
+        if root:
+            print(root.key, end=" ")
+            self.preorder(root.left)
+            self.preorder(root.right)
+
+    def postorder(self, root):
+        if root:
+            self.postorder(root.left)
+            self.postorder(root.right)
+            print(root.key, end=" ")
+
+def main():
+    bst = BST()
+    root = None
+
+    while True:
+        print("\n1. Insert")
+        print("2. Inorder")
+        print("3. Preorder")
+        print("4. Postorder")
+        print("5. Exit")
+
+        choice = int(input("Enter your choice: "))
+
+        if choice == 1:
+            key = int(input("Enter key to insert: "))
+            root = bst.insert(root, key)
+            print(f"{key} inserted successfully!")
+
+        elif choice == 2:
+            bst.inorder(root)
+            print()
+
+        elif choice == 3:
+            bst.preorder(root)
+            print()
+
+        elif choice == 4:
+            bst.postorder(root)
+            print()
+
+        elif choice == 5:
+            print("Exiting program...")
+            break
+
+        else:
+            print("Invalid choice!")
+
+main()

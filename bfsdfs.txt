@@ -1,0 +1,46 @@
+from collections import deque
+
+def dfs_matrix(graph, visited, node):
+    print(node, end=" ")
+    visited[node] = True
+    for i in range(len(graph)):
+        if graph[node][i] == 1 and not visited[i]:
+            dfs_matrix(graph, visited, i)
+
+def bfs_list(graph, start):
+    visited = set()
+    queue = deque([start])
+    visited.add(start)
+    while queue:
+        vertex = queue.popleft()
+        print(vertex, end=" ")
+        for neighbor in graph[vertex]:
+            if neighbor not in visited:
+                visited.add(neighbor)
+                queue.append(neighbor)
+
+nodes = ['A', 'B', 'C', 'D', 'E']
+index = {nodes[i]: i for i in range(len(nodes))}
+
+graph_matrix = [
+    [0, 1, 1, 0, 0],  
+    [1, 0, 0, 1, 0],  
+    [1, 0, 0, 0, 1],  
+    [0, 1, 0, 0, 0],  
+    [0, 0, 1, 0, 0]   
+]
+
+graph_list = {
+    'A': ['B', 'C'],
+    'B': ['A', 'D'],
+    'C': ['A', 'E'],
+    'D': ['B'],
+    'E': ['C']
+}
+
+print("DFS Traversal (Adjacency Matrix):")
+visited = [False] * len(nodes)
+dfs_matrix(graph_matrix, visited, 0)
+
+print("\nBFS Traversal (Adjacency List):")
+bfs_list(graph_list, 'A')

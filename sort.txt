@@ -1,0 +1,43 @@
+salaries = [50000, 100000, 60000, 55000, 65000, 90000, 45000, 67000]
+
+def bubble_sort(salary_list):
+	n = len(salary_list)
+	for i in range(n):
+		for j in range(n - i - 1):
+			if salary_list[j] > salary_list[j + 1]:
+				salary_list[j], salary_list[j + 1] = salary_list[j + 1], salary_list[j]
+	return salary_list
+
+def selection_sort(salary_list):
+	n = len(salary_list)
+	for i in range(n):
+		min_index = i
+		for j in range(i + 1, n):
+			if salary_list[j] < salary_list[min_index]:
+				min_index = j
+		salary_list[i], salary_list[min_index] = salary_list[min_index], salary_list[i]
+	return salary_list
+
+while True:
+	print("\n_________Menu_______")
+	print("1. Bubble Sort")
+	print("2. Selection Sort")
+	print("3. Exit")
+	choice = int(input("Enter Choice : "))
+
+	if choice == 1:
+		print("\nBefore Sorting:", salaries)
+		sorted_list = bubble_sort(salaries.copy())
+		print("After Bubble Sort:", sorted_list)
+
+	elif choice == 2:
+		print("\nBefore Sorting:", salaries)
+		sorted_list = selection_sort(salaries.copy())
+		print("After Selection Sort:", sorted_list)
+
+	elif choice == 3:
+		print("Exit Program")
+		break
+
+	else:
+		print("Invalid Choice")

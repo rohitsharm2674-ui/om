@@ -1,0 +1,49 @@
+array_id = [101, 102, 103, 104, 105, 106]
+
+def linear_search(array_list, target_id):
+    for i in range(len(array_list)):
+        if array_list[i] == target_id:
+            return True
+    return False
+
+def binary_search(array_list, target_id):
+    low = 0
+    high = len(array_list) - 1
+
+    while low <= high:
+        mid = (low + high) // 2
+        if array_list[mid] == target_id:
+            return True
+        elif array_list[mid] < target_id:
+            low = mid + 1
+        else:
+            high = mid - 1
+    return False
+
+
+while True:
+    print("\n----------Menu----------")
+    print("1. Linear Search")
+    print("2. Binary Search")
+    print("3. Exit")
+    choice = int(input("Enter Choice: "))
+
+    if choice == 1:
+        search_id = int(input("Enter ID to Search (Linear): "))
+        found_linear = linear_search(array_id, search_id)
+        print("✅ ID found (Linear)" if found_linear else "❌ ID not found (Linear)")
+
+    elif choice == 2:
+        search_id = int(input("Enter ID to Search (Binary): "))
+        found_binary = binary_search(array_id, search_id)
+        print("✅ ID found (Binary)" if found_binary else "❌ ID not found (Binary)")
+
+    elif choice == 3:
+        print("Exit Program")
+        break
+
+    else:
+        print("Invalid Choice")
+
+input("\nPress Enter to exit...")
+
